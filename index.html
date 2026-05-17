@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Akhi — Developer Portfolio</title>
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@4.10.1/dist/full.min.css" rel="stylesheet"/>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    * { font-family: 'Poppins', sans-serif; scroll-behavior: smooth; }
+    [data-theme="dark"] body { background: #0f172a !important; color: #e2e8f0 !important; }
+    [data-theme="dark"] nav { background: #1e293b !important; }
+    [data-theme="dark"] .hero-bg { background-color: #0f172a !important; }
+    [data-theme="dark"] .section-texture { background-color: #1e293b !important; }
+    [data-theme="dark"] .bg-white { background: #1e293b !important; }
+    [data-theme="dark"] .skill-card { background: #1e293b !important; border-color: #334155 !important; }
+    [data-theme="dark"] .border-gray-200 { border-color: #334155 !important; }
+    [data-theme="dark"] .border-gray-100 { border-color: #334155 !important; }
+    [data-theme="dark"] h1, [data-theme="dark"] h2,
+    [data-theme="dark"] h3, [data-theme="dark"] h4 { color: #f1f5f9 !important; }
+    [data-theme="dark"] .text-gray-800 { color: #e2e8f0 !important; }
+    [data-theme="dark"] .text-gray-500 { color: #94a3b8 !important; }
+    [data-theme="dark"] .text-gray-400 { color: #64748b !important; }
+    [data-theme="dark"] .text-gray-900 { color: #f1f5f9 !important; }
+
+    .hero-bg {
+      background-color: #f0f9ff;
+      background-image: repeating-linear-gradient(45deg, rgba(186,230,255,0.15) 0px, rgba(186,230,255,0.15) 1px, transparent 1px, transparent 10px);
+      position: relative; overflow: hidden;
+    }
+    .hero-bg::before {
+      content: 'developer'; position: absolute; left: -20px; top: 50%;
+      transform: translateY(-50%) rotate(-90deg); font-size: 7rem; font-weight: 900;
+      color: rgba(56,189,248,0.07); letter-spacing: 12px; white-space: nowrap; pointer-events: none;
+    }
+    /* Light blue circle instead of orange */
+    .blue-circle {
+      position: absolute; right: 200px; top: 50%; transform: translateY(-50%);
+      width: 400px; height: 400px;
+      background: radial-gradient(circle at 60% 40%, #bae6fd 0%, #38bdf8 60%, transparent 100%);
+      border-radius: 50%; opacity: 0.45; z-index: 0;
+    }
+    .nav-logo span { color: #0ea5e9; }
+    .section-texture {
+      background-color: #f0f9ff;
+      background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23bae6fd' fill-opacity='0.3'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .skill-card { transition: transform 0.3s, box-shadow 0.3s; }
+    .skill-card:hover { transform: translateY(-6px); box-shadow: 0 12px 32px rgba(14,165,233,0.15); }
+    .resume-item { border-left: 3px solid #0ea5e9; padding-left: 1.2rem; }
+    .fade-up { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+    .progress-bar-fill {
+      height: 100%; border-radius: 999px;
+      background: linear-gradient(90deg, #0ea5e9, #38bdf8);
+      width: 0%; transition: width 1.5s ease;
+    }
+    .theme-toggle {
+      width: 52px; height: 28px; background: #e0f2fe; border-radius: 999px;
+      position: relative; cursor: pointer; transition: background 0.3s;
+      border: none; outline: none; flex-shrink: 0;
+    }
+    .theme-toggle.dark { background: #0ea5e9; }
+    .theme-toggle::after {
+      content: '☀️'; position: absolute; left: 4px; top: 50%;
+      transform: translateY(-50%); font-size: 14px; transition: left 0.3s;
+    }
+    .theme-toggle.dark::after { content: '🌙'; left: 28px; }
+    .service-card { transition: transform 0.3s, box-shadow 0.3s; }
+    .service-card:hover { transform: translateY(-6px); box-shadow: 0 12px 32px rgba(14,165,233,0.2); }
+    .cert-card { transition: transform 0.3s; }
+    .cert-card:hover { transform: translateY(-5px); }
+    .achieve-card { transition: transform 0.3s; }
+    .achieve-card:hover { transform: translateX(6px); }
+  </style>
+</head>
+<body class="bg-white text-gray-800">
+
+  <!-- NAVBAR -->
+  <nav class="navbar bg-white shadow-sm px-8 sticky top-0 z-50">
+    <div class="navbar-start">
+      <a class="text-2xl font-bold nav-logo">A<span>K</span>Hi</a>
+    </div>
+    <div class="navbar-end gap-3 hidden md:flex items-center">
+      <a href="#about" class="text-sm font-medium hover:text-sky-500 transition-colors">About</a>
+      <a href="#skills" class="text-sm font-medium hover:text-sky-500 transition-colors">Skills</a>
+      <a href="#services" class="text-sm font-medium hover:text-sky-500 transition-colors">Services</a>
+      <a href="#resume" class="text-sm font-medium hover:text-sky-500 transition-colors">Resume</a>
+      <a href="#achievements" class="text-sm font-medium hover:text-sky-500 transition-colors">Achievements</a>
+      <a href="#certificates" class="text-sm font-medium hover:text-sky-500 transition-colors">Certificates</a>
+      <a href="#portfolio" class="text-sm font-medium hover:text-sky-500 transition-colors">Portfolio</a>
+      <a href="#contact" class="btn btn-sm bg-sky-500 hover:bg-sky-600 text-white border-none rounded-lg px-5">Hire Me</a>
+      <button class="theme-toggle" id="themeToggle" title="Toggle Dark/Light Mode"></button>
+    </div>
+    <div class="navbar-end md:hidden gap-2">
+      <button class="theme-toggle" id="themeToggleMobile"></button>
+      <div class="dropdown dropdown-end">
+        <label tabindex="0" class="btn btn-ghost btn-circle">
+          <i class="fas fa-bars text-lg"></i>
+        </label>
+        <ul tabindex="0" class="menu menu-sm dropdown-content mt-3 z-[1] p-2 shadow bg-base-100 rounded-box w-44">
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#resume">Resume</a></li>
+          <li><a href="#achievements">Achievements</a></li>
+          <li><a href="#certificates">Certificates</a></li>
+          <li><a href="#portfolio">Portfolio</a></li>
+          <li><a href="#contact">Hire Me</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero-bg min-h-screen flex items-center px-8 md:px-20 relative">
+    <div class="blue-circle"></div>
+    <div class="max-w-6xl mx-auto w-full flex flex-col md:flex-row items-center justify-between gap-10 z-10 relative">
+      <div class="md:w-1/2 fade-up">
+        <p class="text-gray-500 text-lg mb-2">Hi, I am</p>
+        <h1 class="text-5xl md:text-6xl font-extrabold text-gray-900 leading-tight mb-4">Kanij Fharhana Akhi</h1>
+        <p class="text-gray-500 max-w-md leading-relaxed mb-8">
+          I am a university student who enjoys learning and improving skills, especially in programming and web development.
+        </p>
+        <div class="flex gap-4 flex-wrap">
+          <a href="#" class="btn bg-sky-500 hover:bg-sky-600 text-white border-none rounded-lg gap-2 px-6">
+            <i class="fas fa-download"></i> Download CV
+          </a>
+          <a href="#contact" class="btn btn-outline border-sky-500 text-sky-500 hover:bg-sky-500 hover:text-white rounded-lg gap-2 px-6">
+            <i class="fas fa-phone"></i> Contact
+          </a>
+        </div>
+      </div>
+      <div class="md:w-1/2 flex justify-center fade-up">
+        <div class="w-72 h-80 md:w-80 md:h-96 rounded-2xl overflow-hidden shadow-2xl">
+          <img
+            src="akhi.jpg"
+            alt="Akhi"
+            class="w-full h-full object-cover object-top"
+            onerror="this.src='https://ui-avatars.com/api/?name=Akhi&background=38bdf8&color=fff&size=400'"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT ME -->
+  <section id="about" class="section-texture py-24 px-8 md:px-20">
+    <div class="max-w-4xl mx-auto text-center fade-up">
+      <h2 class="text-4xl font-bold mb-8">About Me</h2>
+      <p class="text-gray-500 leading-relaxed text-base md:text-lg mb-12">
+        I am a university student who is passionate about learning new things. I am interested in programming and web development. I always try to improve my skills and work hard to achieve my goals.
+      </p>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6 border border-sky-100 rounded-2xl p-8 bg-white shadow-sm">
+        <div>
+          <p class="text-xs text-gray-400 uppercase tracking-widest mb-1">Name</p>
+          <p class="font-bold text-gray-800">Akhi</p>
+        </div>
+        <div>
+          <p class="text-xs text-gray-400 uppercase tracking-widest mb-1">Email</p>
+          <p class="font-bold text-gray-800">Akhi@gmail.com</p>
+        </div>
+        <div>
+          <p class="text-xs text-gray-400 uppercase tracking-widest mb-1">Date of Birth</p>
+          <p class="font-bold text-gray-800">01 June 2004</p>
+        </div>
+        <div>
+          <p class="text-xs text-gray-400 uppercase tracking-widest mb-1">From</p>
+          <p class="font-bold text-gray-800">Chittagong, BANGLADESH</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="py-24 px-8 md:px-20 bg-white">
+    <div class="max-w-5xl mx-auto fade-up">
+      <div class="text-center mb-14">
+        <h2 class="text-4xl font-bold mb-4">What I do</h2>
+        <p class="text-gray-500 max-w-2xl mx-auto leading-relaxed">
+          I am a student and I learn programming and web development. I also work on small projects to improve my skills.
+        </p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+        <div class="skill-card bg-sky-50 border border-sky-100 rounded-2xl p-6 text-left">
+          <div class="w-12 h-12 rounded-xl bg-sky-100 flex items-center justify-center mb-4">
+            <span class="text-sky-600 font-extrabold text-xs">HTML</span>
+          </div>
+          <h3 class="font-bold text-lg mb-2">HTML</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">Building structured and semantic web pages with clean HTML5 markup.</p>
+        </div>
+        <div class="skill-card bg-sky-50 border border-sky-100 rounded-2xl p-6 text-left">
+          <div class="w-12 h-12 rounded-xl bg-yellow-400 flex items-center justify-center mb-4">
+            <span class="text-black font-extrabold text-sm">JS</span>
+          </div>
+          <h3 class="font-bold text-lg mb-2">JavaScript</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">Creating interactive and dynamic web experiences with JavaScript.</p>
+        </div>
+        <div class="skill-card bg-sky-50 border border-sky-100 rounded-2xl p-6 text-left">
+          <div class="w-12 h-12 rounded-xl bg-blue-100 flex items-center justify-center mb-4">
+            <span class="text-blue-600 font-extrabold text-xs">CSS</span>
+          </div>
+          <h3 class="font-bold text-lg mb-2">CSS / Tailwind</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">Styling beautiful, responsive layouts using CSS and Tailwind CSS.</p>
+        </div>
+        <div class="skill-card bg-sky-50 border border-sky-100 rounded-2xl p-6 text-left">
+          <div class="w-12 h-12 rounded-xl bg-purple-100 flex items-center justify-center mb-4">
+            <span class="text-purple-600 font-extrabold text-xs">C++</span>
+          </div>
+          <h3 class="font-bold text-lg mb-2">C++</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">Algorithm design, data structures and problem solving with C++.</p>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+        <div class="space-y-6">
+          <div>
+            <div class="flex justify-between mb-2">
+              <span class="font-semibold text-sm">HTML</span>
+              <span class="text-sky-500 font-bold text-sm">90%</span>
+            </div>
+            <div class="h-3 bg-sky-50 rounded-full overflow-hidden">
+              <div class="progress-bar-fill" data-width="90"></div>
+            </div>
+          </div>
+          <div>
+            <div class="flex justify-between mb-2">
+              <span class="font-semibold text-sm">JavaScript</span>
+              <span class="text-sky-500 font-bold text-sm">70%</span>
+            </div>
+            <div class="h-3 bg-sky-50 rounded-full overflow-hidden">
+              <div class="progress-bar-fill" data-width="70"></div>
+            </div>
+          </div>
+        </div>
+        <div class="space-y-6">
+          <div>
+            <div class="flex justify-between mb-2">
+              <span class="font-semibold text-sm">CSS / Tailwind</span>
+              <span class="text-sky-500 font-bold text-sm">85%</span>
+            </div>
+            <div class="h-3 bg-sky-50 rounded-full overflow-hidden">
+              <div class="progress-bar-fill" data-width="85"></div>
+            </div>
+          </div>
+          <div>
+            <div class="flex justify-between mb-2">
+              <span class="font-semibold text-sm">C++</span>
+              <span class="text-sky-500 font-bold text-sm">75%</span>
+            </div>
+            <div class="h-3 bg-sky-50 rounded-full overflow-hidden">
+              <div class="progress-bar-fill" data-width="75"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="section-texture py-24 px-8 md:px-20">
+    <div class="max-w-5xl mx-auto fade-up">
+      <div class="text-center mb-14">
+        <p class="text-sky-500 text-sm font-semibold uppercase tracking-widest mb-2">What I Offer</p>
+        <h2 class="text-4xl font-bold mb-4">My Services</h2>
+        <p class="text-gray-500 max-w-xl mx-auto">Here are the services I provide to help bring your ideas to life.</p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="service-card bg-white border border-sky-100 rounded-2xl p-7 text-center shadow-sm">
+          <div class="w-16 h-16 bg-sky-50 rounded-2xl flex items-center justify-center mx-auto mb-5">
+            <i class="fas fa-code text-sky-500 text-2xl"></i>
+          </div>
+          <h3 class="font-bold text-lg mb-3">Frontend Development</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">Clean, fast and scalable frontend code using HTML, CSS, JS & Tailwind.</p>
+        </div>
+        <div class="service-card bg-white border border-sky-100 rounded-2xl p-7 text-center shadow-sm">
+          <div class="w-16 h-16 bg-purple-50 rounded-2xl flex items-center justify-center mx-auto mb-5">
+            <i class="fas fa-terminal text-purple-500 text-2xl"></i>
+          </div>
+          <h3 class="font-bold text-lg mb-3">C++ Projects</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">Algorithm design, data structures and problem solving with C++.</p>
+        </div>
+        <div class="service-card bg-white border border-sky-100 rounded-2xl p-7 text-center shadow-sm">
+          <div class="w-16 h-16 bg-sky-50 rounded-2xl flex items-center justify-center mx-auto mb-5">
+            <i class="fas fa-graduation-cap text-sky-400 text-2xl"></i>
+          </div>
+          <h3 class="font-bold text-lg mb-3">Academic Projects</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">University level programming and engineering projects.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESUME -->
+  <section id="resume" class="py-24 px-8 md:px-20 bg-white">
+    <div class="max-w-5xl mx-auto fade-up">
+      <h2 class="text-4xl font-bold text-center mb-14">A summary of My Resume</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+        <div>
+          <h3 class="text-2xl font-bold mb-8 flex items-center gap-2">
+            <i class="fas fa-graduation-cap text-sky-500"></i> My Education
+          </h3>
+          <div class="space-y-8">
+            <div class="resume-item">
+              <h4 class="font-bold text-lg">HSC</h4>
+              <p class="text-sky-500 text-sm font-semibold mb-2">Kazem Ali School And Collage</p>
+              <p class="text-gray-400 text-sm leading-relaxed">I Complete my HSC here.</p>
+            </div>
+            <div class="resume-item">
+              <h4 class="font-bold text-lg">BSc in Computer Engineering</h4>
+              <p class="text-sky-500 text-sm font-semibold mb-2">International Islamic University Chittagong / 2024 - 2027</p>
+              <p class="text-gray-400 text-sm leading-relaxed">NOW IM STUDYING HERE.</p>
+            </div>
+          </div>
+        </div>
+        <div>
+          <h3 class="text-2xl font-bold mb-8 flex items-center gap-2">
+            <i class="fas fa-briefcase text-sky-500"></i> My Experience
+          </h3>
+          <div class="space-y-8">
+            <div class="resume-item">
+              <h4 class="font-bold text-lg">Font End Developer</h4>
+              <p class="text-sky-500 text-sm font-semibold mb-2">Self Learning & Practice | 2024 - Current</p>
+              <p class="text-gray-400 text-sm leading-relaxed">Learning and creating responsive websites using HTML, CSS and JavaScript..</p>
+            </div>
+            <div class="resume-item">
+              <h4 class="font-bold text-lg">Web Development Student</h4>
+              <p class="text-sky-500 text-sm font-semibold mb-2">IIUC | 2026 - Present</p>
+              <p class="text-gray-400 text-sm leading-relaxed">Currently studying Computer Engineering and practicing web development projects.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACHIEVEMENTS -->
+  <section id="achievements" class="section-texture py-24 px-8 md:px-20">
+    <div class="max-w-5xl mx-auto fade-up">
+      <div class="text-center mb-14">
+        <p class="text-sky-500 text-sm font-semibold uppercase tracking-widest mb-2">My Journey</p>
+        <h2 class="text-4xl font-bold mb-4">Achievements</h2>
+        <p class="text-gray-500 max-w-xl mx-auto">A collection of my accomplishments, projects and milestones.</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="achieve-card bg-white border border-sky-100 rounded-2xl p-5 shadow-sm flex items-start gap-4">
+          <div class="w-10 h-10 bg-green-100 rounded-xl flex items-center justify-center flex-shrink-0">
+            <i class="fas fa-check text-green-500"></i>
+          </div>
+          <div>
+            <h4 class="font-bold text-base mb-1">Web Development Course</h4>
+            <p class="text-gray-400 text-sm">Completed full Web Development course from YouTube — HTML, CSS, JS.</p>
+          </div>
+        </div>
+        <div class="achieve-card bg-white border border-sky-100 rounded-2xl p-5 shadow-sm flex items-start gap-4">
+          <div class="w-10 h-10 bg-sky-100 rounded-xl flex items-center justify-center flex-shrink-0">
+            <i class="fas fa-globe text-sky-500"></i>
+          </div>
+          <div>
+            <h4 class="font-bold text-base mb-1">Built Portfolio Website</h4>
+            <p class="text-gray-400 text-sm">Developed a personal portfolio website using HTML, CSS & JavaScript.</p>
+          </div>
+        </div>
+        <div class="achieve-card bg-white border border-sky-100 rounded-2xl p-5 shadow-sm flex items-start gap-4">
+          <div class="w-10 h-10 bg-sky-100 rounded-xl flex items-center justify-center flex-shrink-0">
+            <i class="fas fa-university text-sky-500"></i>
+          </div>
+          <div>
+            <h4 class="font-bold text-base mb-1">University Admission — IIUC</h4>
+            <p class="text-gray-400 text-sm">Admitted to BSc in Computer Engineering at International Islamic University Chittagong.</p>
+          </div>
+        </div>
+        <div class="achieve-card bg-white border border-sky-100 rounded-2xl p-5 shadow-sm flex items-start gap-4">
+          <div class="w-10 h-10 bg-purple-100 rounded-xl flex items-center justify-center flex-shrink-0">
+            <i class="fas fa-trophy text-purple-500"></i>
+          </div>
+          <div>
+            <h4 class="font-bold text-base mb-1">Programming Contest</h4>
+            <p class="text-gray-400 text-sm">Participated in university-level programming contest — competitive C++.</p>
+          </div>
+        </div>
+        <div class="achieve-card bg-white border border-sky-100 rounded-2xl p-5 shadow-sm flex items-start gap-4">
+          <div class="w-10 h-10 bg-yellow-100 rounded-xl flex items-center justify-center flex-shrink-0">
+            <i class="fas fa-star text-yellow-500"></i>
+          </div>
+          <div>
+            <h4 class="font-bold text-base mb-1">Academic Achievement</h4>
+            <p class="text-gray-400 text-sm">Achieved outstanding results in HSC from Kazem Ali School and College.</p>
+          </div>
+        </div>
+        <div class="achieve-card bg-white border border-sky-100 rounded-2xl p-5 shadow-sm flex items-start gap-4">
+          <div class="w-10 h-10 bg-pink-100 rounded-xl flex items-center justify-center flex-shrink-0">
+            <i class="fas fa-chalkboard-teacher text-pink-500"></i>
+          </div>
+          <div>
+            <h4 class="font-bold text-base mb-1">Workshop / Seminar</h4>
+            <p class="text-gray-400 text-sm">Attended Web Development and UI/UX Design seminar at university.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATES -->
+  <section id="certificates" class="py-24 px-8 md:px-20 bg-white">
+    <div class="max-w-5xl mx-auto fade-up">
+      <div class="text-center mb-14">
+        <p class="text-sky-500 text-sm font-semibold uppercase tracking-widest mb-2">Proof of Skills</p>
+        <h2 class="text-4xl font-bold mb-4">My Certificates</h2>
+        <p class="text-gray-500 max-w-xl mx-auto">Certificates I've earned through courses, workshops and competitions.</p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-2xl mx-auto">
+        <div class="cert-card border border-sky-100 rounded-2xl overflow-hidden shadow-sm">
+          <div class="bg-gradient-to-br from-sky-100 to-sky-200 h-44 flex items-center justify-center">
+            <i class="fas fa-file-certificate text-sky-400 text-5xl"></i>
+          </div>
+          <div class="p-5">
+            <h4 class="font-bold text-base mb-1">Web Development</h4>
+            <p class="text-gray-400 text-xs mb-4">YouTube Course — 2024</p>
+            <div class="flex gap-2">
+              <button onclick="viewCert('cert1.jpg')" class="btn btn-xs bg-sky-500 text-white border-none hover:bg-sky-600 flex-1">
+                <i class="fas fa-eye mr-1"></i> View
+              </button>
+              <a href="cert1.pdf" download class="btn btn-xs btn-outline border-sky-500 text-sky-500 hover:bg-sky-500 hover:text-white flex-1">
+                <i class="fas fa-download mr-1"></i> PDF
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="cert-card border border-sky-100 rounded-2xl overflow-hidden shadow-sm">
+          <div class="bg-gradient-to-br from-blue-100 to-blue-200 h-44 flex items-center justify-center">
+            <i class="fas fa-file-certificate text-blue-400 text-5xl"></i>
+          </div>
+          <div class="p-5">
+            <h4 class="font-bold text-base mb-1">Programming Contest</h4>
+            <p class="text-gray-400 text-xs mb-4">IIUC — 2024</p>
+            <div class="flex gap-2">
+              <button onclick="viewCert('cert3.jpg')" class="btn btn-xs bg-sky-500 text-white border-none hover:bg-sky-600 flex-1">
+                <i class="fas fa-eye mr-1"></i> View
+              </button>
+              <a href="cert3.pdf" download class="btn btn-xs btn-outline border-sky-500 text-sky-500 hover:bg-sky-500 hover:text-white flex-1">
+                <i class="fas fa-download mr-1"></i> PDF
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Certificate Modal -->
+  <div id="certModal" class="fixed inset-0 bg-black bg-opacity-70 z-[999] hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full p-4 relative">
+      <button onclick="closeCertModal()" class="absolute top-3 right-3 btn btn-circle btn-sm bg-gray-100 border-none">
+        <i class="fas fa-times"></i>
+      </button>
+      <img id="certModalImg" src="" alt="Certificate" class="w-full rounded-xl"/>
+    </div>
+  </div>
+
+  <!-- PORTFOLIO -->
+  <section id="portfolio" class="section-texture py-24 px-8 md:px-20">
+    <div class="max-w-5xl mx-auto text-center fade-up">
+      <h2 class="text-4xl font-bold mb-4">My Portfolio</h2>
+      <p class="text-gray-400 max-w-xl mx-auto mb-12">A selection of my recent work.</p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="rounded-2xl overflow-hidden border border-sky-100 shadow-sm hover:shadow-lg transition-shadow group bg-white">
+          <div class="bg-gradient-to-br from-sky-100 to-sky-200 h-48 flex items-center justify-center">
+            <i class="fas fa-globe text-sky-400 text-5xl group-hover:scale-110 transition-transform"></i>
+          </div>
+          <div class="p-5 text-left">
+            <h4 class="font-bold text-lg mb-1">Project One</h4>
+            <p class="text-gray-400 text-sm">Web Design</p>
+          </div>
+        </div>
+        <div class="rounded-2xl overflow-hidden border border-sky-100 shadow-sm hover:shadow-lg transition-shadow group bg-white">
+          <div class="bg-gradient-to-br from-blue-100 to-blue-200 h-48 flex items-center justify-center">
+            <i class="fas fa-mobile-alt text-blue-400 text-5xl group-hover:scale-110 transition-transform"></i>
+          </div>
+          <div class="p-5 text-left">
+            <h4 class="font-bold text-lg mb-1">Project Two</h4>
+            <p class="text-gray-400 text-sm">App Design</p>
+          </div>
+        </div>
+        <div class="rounded-2xl overflow-hidden border border-sky-100 shadow-sm hover:shadow-lg transition-shadow group bg-white">
+          <div class="bg-gradient-to-br from-cyan-100 to-cyan-200 h-48 flex items-center justify-center">
+            <i class="fas fa-code text-cyan-500 text-5xl group-hover:scale-110 transition-transform"></i>
+          </div>
+          <div class="p-5 text-left">
+            <h4 class="font-bold text-lg mb-1">Project Three</h4>
+            <p class="text-gray-400 text-sm">Development</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="py-24 px-8 md:px-20 bg-white">
+    <div class="max-w-2xl mx-auto text-center fade-up">
+      <h2 class="text-4xl font-bold mb-4">Contact Me</h2>
+      <p class="text-gray-400 mb-10">Have a project in mind? Let's talk about it.</p>
+      <div class="bg-white rounded-2xl shadow-sm border border-sky-100 p-8 text-left space-y-5">
+        <div class="form-control">
+          <label class="label"><span class="label-text font-semibold">Your Name</span></label>
+          <input type="text" placeholder="Akhi" class="input input-bordered w-full focus:border-sky-400"/>
+        </div>
+        <div class="form-control">
+          <label class="label"><span class="label-text font-semibold">Email Address</span></label>
+          <input type="email" placeholder="Akhi@gmail.com" class="input input-bordered w-full focus:border-sky-400"/>
+        </div>
+        <div class="form-control">
+          <label class="label"><span class="label-text font-semibold">Message</span></label>
+          <textarea class="textarea textarea-bordered h-32 w-full focus:border-sky-400" placeholder="Your message here..."></textarea>
+        </div>
+        <button class="btn w-full bg-sky-500 hover:bg-sky-600 text-white border-none rounded-xl text-base">
+          <i class="fas fa-paper-plane mr-2"></i> Send Message
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-gray-900 text-white pt-16 pb-8 px-8">
+    <div class="max-w-5xl mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10 mb-12">
+        <div>
+          <p class="text-3xl font-bold mb-3">A<span class="text-sky-400">K</span>Hi</p>
+          <p class="text-gray-400 text-sm leading-relaxed">
+            A passionate CS student from Chittagong, Bangladesh — building skills one project at a time.
+          </p>
+        </div>
+        <div>
+          <h4 class="font-bold text-lg mb-4">Quick Links</h4>
+          <ul class="space-y-2 text-sm text-gray-400">
+            <li><a href="#about" class="hover:text-sky-400 transition-colors">About Me</a></li>
+            <li><a href="#skills" class="hover:text-sky-400 transition-colors">Skills</a></li>
+            <li><a href="#services" class="hover:text-sky-400 transition-colors">Services</a></li>
+            <li><a href="#achievements" class="hover:text-sky-400 transition-colors">Achievements</a></li>
+            <li><a href="#certificates" class="hover:text-sky-400 transition-colors">Certificates</a></li>
+            <li><a href="#portfolio" class="hover:text-sky-400 transition-colors">Portfolio</a></li>
+            <li><a href="#contact" class="hover:text-sky-400 transition-colors">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-bold text-lg mb-4">Get In Touch</h4>
+          <ul class="space-y-3 text-sm text-gray-400">
+            <li class="flex items-center gap-2"><i class="fas fa-envelope text-sky-400"></i> Akhi@gmail.com</li>
+            <li class="flex items-center gap-2"><i class="fas fa-map-marker-alt text-sky-400"></i> Chittagong, Bangladesh</li>
+            <li class="flex items-center gap-2"><i class="fas fa-university text-sky-400"></i> IIUC — CSE Dept.</li>
+          </ul>
+          <div class="flex gap-3 mt-6">
+            <a href="#" class="w-9 h-9 rounded-full bg-gray-700 hover:bg-sky-500 flex items-center justify-center transition-colors text-sm">
+              <i class="fab fa-github"></i>
+            </a>
+            <a href="#" class="w-9 h-9 rounded-full bg-gray-700 hover:bg-sky-500 flex items-center justify-center transition-colors text-sm">
+              <i class="fab fa-linkedin-in"></i>
+            </a>
+            <a href="#" class="w-9 h-9 rounded-full bg-gray-700 hover:bg-sky-500 flex items-center justify-center transition-colors text-sm">
+              <i class="fab fa-facebook-f"></i>
+            </a>
+            <a href="#" class="w-9 h-9 rounded-full bg-gray-700 hover:bg-sky-500 flex items-center justify-center transition-colors text-sm">
+              <i class="fab fa-twitter"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="border-t border-gray-700 pt-6 text-center text-gray-500 text-sm">
+        © 2025 Kanij Fharhana Akhi. All rights reserved. Made with <span class="text-sky-400">♥</span> in Bangladesh
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          e.target.querySelectorAll('.progress-bar-fill').forEach(bar => {
+            bar.style.width = bar.dataset.width + '%';
+          });
+        }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+    let isDark = false;
+    function toggleTheme() {
+      isDark = !isDark;
+      document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+      document.body.style.background = isDark ? '#0f172a' : '#fff';
+      document.getElementById('themeToggle').classList.toggle('dark', isDark);
+      document.getElementById('themeToggleMobile').classList.toggle('dark', isDark);
+    }
+    document.getElementById('themeToggle').addEventListener('click', toggleTheme);
+    document.getElementById('themeToggleMobile').addEventListener('click', toggleTheme);
+
+    function viewCert(src) {
+      document.getElementById('certModalImg').src = src;
+      const modal = document.getElementById('certModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+    function closeCertModal() {
+      const modal = document.getElementById('certModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+    document.getElementById('certModal').addEventListener('click', function(e) {
+      if (e.target === this) closeCertModal();
+    });
+  </script>
+</body>
+</html>
